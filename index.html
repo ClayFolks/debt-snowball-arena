@@ -1,89 +1,206 @@
 <!DOCTYPE html>
 <!-- Made by Farbod Yekta. -->
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Debt Payoff Arena: avalanche vs. snowball</title>
-<meta name="description" content="Put the avalanche and snowball payoff plans head to head on your own balances: payoff dates, interest and extra payments.">
-<meta name="theme-color" content="#10263b">
+<title>Debt Payoff Studio: amortization and strategy engine</title>
+<meta name="description" content="Professional debt payoff planning: portfolio manager, avalanche, snowball, custom priority, consolidation and balance transfer comparison, charts and amortization schedules.">
+<meta name="theme-color" content="#0f141b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
+<script>
+  try { var t = localStorage.getItem("dsa.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
-<header class="top">
-  <h1>Debt Payoff Arena</h1>
-  <label class="pick">Example <select id="example"></select></label>
-  <span id="pro-slot"></span>
+<header class="topbar">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="26" height="26">
+    <div class="brand-text">
+      <span class="brand-name">Debt Payoff Studio</span>
+      <span class="brand-sub">Debt Payoff Arena · Professional amortization &amp; strategy engine</span>
+    </div>
+  </div>
+  <nav class="views" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-view="overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" data-view="strategies" aria-selected="false">Strategies</button>
+    <button type="button" role="tab" data-view="schedule" aria-selected="false">Schedule</button>
+    <button type="button" role="tab" data-view="scenarios" aria-selected="false">Scenarios</button>
+  </nav>
+  <div class="top-actions">
+    <label class="inline"><span>Example</span><select id="example" aria-label="Example portfolio"></select></label>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme">Light</button>
+    <button type="button" class="icon-btn" id="printBtn">Print report<span class="pro-tag" data-pro-tag hidden>Pro</span></button>
+    <span id="pro-slot"></span>
+  </div>
 </header>
 
-<main>
-  <form id="form" class="panel inputs" autocomplete="off">
-    <h2>Your debts</h2>
-    <ul id="debts" class="debts"></ul>
-    <button type="button" id="add">Add a debt</button>
-    <div class="field">
-      <label for="extra">Extra each month, on top of the minimums</label>
-      <div class="extra"><input type="range" id="extraRange" min="0" max="1000" step="10" aria-label="Extra each month"><span class="money"><input id="extra" type="number" inputmode="decimal" min="0" step="10"></span></div>
+<main class="layout">
+  <aside class="portfolio" aria-labelledby="portfolioHead">
+    <div class="panel-head">
+      <h2 id="portfolioHead">Debt portfolio</h2>
+      <button type="button" class="small" id="addDebt">Add debt</button>
     </div>
-    <div class="field"><label for="start">First payment</label><input id="start" type="month" required></div>
-    <p id="budget" class="quiet"></p>
-  </form>
+    <div class="portfolio-summary" id="portfolioSummary"></div>
+    <div id="debtList" class="debt-list"></div>
 
-  <section class="panel results" aria-labelledby="verdict">
-    <h2 id="verdict" role="status"></h2>
-    <p id="trade"></p>
-    <p id="warn" class="warn" hidden></p>
-    <div class="sides">
-      <article class="side a"><h3>Avalanche</h3><p class="rule">Highest APR first</p><p class="date" id="aDate"></p><dl id="aStats"></dl></article>
-      <article class="side s"><h3>Snowball</h3><p class="rule">Smallest balance first</p><p class="date" id="sDate"></p><dl id="sStats"></dl></article>
+    <div class="panel-head sub"><h2>Payment plan</h2></div>
+    <div class="form-grid">
+      <label>Extra monthly payment
+        <span class="money"><input id="extra" type="number" inputmode="decimal" min="0" step="25"></span>
+      </label>
+      <label>First payment month
+        <input id="start" type="month">
+      </label>
     </div>
-    <div id="race" class="race"></div>
-    <div class="scrub">
-      <button type="button" id="play">Play</button>
-      <input type="range" id="month" min="0" value="0" aria-label="Month">
+
+    <div class="panel-head sub"><h2>One-time payments</h2><button type="button" class="small" id="addLump">Add<span class="pro-tag" data-pro-tag hidden>Pro</span></button></div>
+    <div id="lumpList" class="lump-list"></div>
+    <p class="hint">Tax refunds, bonuses or other windfalls, applied in the month they arrive.</p>
+  </aside>
+
+  <section class="content">
+    <!-- OVERVIEW -->
+    <div class="view" id="view-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="card">
+        <header><h3>Strategy comparison</h3><span class="muted" id="baselineNote"></span></header>
+        <div class="scroll"><table class="grid" id="compareTable"></table></div>
+      </div>
+      <div class="charts">
+        <div class="card chart-card">
+          <header><h3>Balance paydown by strategy</h3><span class="muted">Total remaining balance</span></header>
+          <div class="chart" id="chartBalance"></div>
+        </div>
+        <div class="card chart-card">
+          <header><h3>Cumulative interest paid</h3><span class="muted">Lower is better</span></header>
+          <div class="chart" id="chartInterest"></div>
+        </div>
+        <div class="card chart-card wide">
+          <header><h3>Monthly principal vs. interest</h3>
+            <label class="inline">Strategy <select id="stackStrategy"></select></label>
+          </header>
+          <div class="chart" id="chartStack"></div>
+        </div>
+      </div>
     </div>
-    <p id="readout" class="readout"></p>
-  </section>
 
-  <section class="panel" id="curvePanel" aria-labelledby="curveHead">
-    <h2 id="curveHead">What extra money buys</h2>
-    <p id="curveText"></p>
-    <div id="curve" class="curve"></div>
-  </section>
+    <!-- STRATEGIES -->
+    <div class="view" id="view-strategies" hidden>
+      <div class="strategy-cards" id="strategyCards"></div>
+      <div class="two">
+        <div class="card">
+          <header><h3>Consolidation loan</h3><span class="muted">Replaces every debt with one fixed-rate loan</span></header>
+          <div class="form-grid three">
+            <label>Loan APR (%)<input id="consApr" type="number" min="0" max="99.99" step="0.01"></label>
+            <label>Term (months)<input id="consTerm" type="number" min="1" max="360" step="1"></label>
+            <label>Origination fee (%)<input id="consFee" type="number" min="0" max="15" step="0.1"></label>
+          </div>
+          <div class="detail" id="consDetail"></div>
+        </div>
+        <div class="card">
+          <header><h3>Balance transfer</h3><span class="muted">Moves credit card balances to a promotional card</span></header>
+          <div class="form-grid four">
+            <label>Promo APR (%)<input id="btApr" type="number" min="0" max="99.99" step="0.01"></label>
+            <label>Promo length (months)<input id="btMonths" type="number" min="0" max="60" step="1"></label>
+            <label>APR after promo (%)<input id="btRevert" type="number" min="0" max="99.99" step="0.01"></label>
+            <label>Transfer fee (%)<input id="btFee" type="number" min="0" max="10" step="0.1"></label>
+          </div>
+          <div class="detail" id="btDetail"></div>
+        </div>
+      </div>
+      <div class="card">
+        <header><h3>Payoff order</h3><span class="muted">Month in which each debt reaches zero</span></header>
+        <div class="scroll"><table class="grid" id="orderTable"></table></div>
+      </div>
+    </div>
 
-  <section class="panel" id="plansPanel" aria-labelledby="plansHead">
-    <h2 id="plansHead">Every plan side by side</h2>
-    <div class="scroll"><table id="plans"></table></div>
-    <p class="quiet">Your order follows the debt list. Move debts up or down to change it.</p>
-  </section>
+    <!-- SCHEDULE -->
+    <div class="view" id="view-schedule" hidden>
+      <div class="card">
+        <header class="wrap">
+          <h3>Month-by-month amortization schedule</h3>
+          <div class="filters">
+            <label class="inline">Strategy <select id="schedStrategy"></select></label>
+            <label class="inline">Show <select id="schedDebt"></select></label>
+            <button type="button" class="small" id="exportCsv">Export CSV<span class="pro-tag" data-pro-tag hidden>Pro</span></button>
+            <button type="button" class="small" id="exportJson">Export JSON<span class="pro-tag" data-pro-tag hidden>Pro</span></button>
+          </div>
+        </header>
+        <div class="scroll tall" tabindex="0"><table class="grid" id="scheduleTable"></table></div>
+        <div class="table-foot" id="scheduleFoot"></div>
+      </div>
+    </div>
 
-  <section class="panel" id="lumpPanel" aria-labelledby="lumpHead">
-    <h2 id="lumpHead">One-time payments</h2>
-    <p>Add a tax refund, a bonus or a sale. It goes to the current target in both plans.</p>
-    <ul id="lumps" class="lumps"></ul>
-    <button type="button" id="addLump">Add a payment</button>
-  </section>
-
-  <section class="panel" id="schedulePanel" aria-labelledby="schedHead">
-    <div class="head"><h2 id="schedHead">Month by month</h2><label class="pick">Plan <select id="schedPlan"></select></label></div>
-    <div class="scroll tall" tabindex="0" aria-label="Payment schedule"><table id="schedule"></table></div>
-    <div class="actions">
-      <button type="button" id="csv">Export CSV</button>
-      <button type="button" id="json">Save plan as JSON</button>
-      <button type="button" id="importBtn">Open a saved plan</button>
-      <input id="import" type="file" accept="application/json,.json" hidden>
-      <span id="note" role="status"></span>
+    <!-- SCENARIOS -->
+    <div class="view" id="view-scenarios" hidden>
+      <div class="card">
+        <header><h3>Saved scenarios</h3><button type="button" class="small" id="saveScenario">Save current scenario<span class="pro-tag" data-pro-tag hidden>Pro</span></button></header>
+        <div class="scroll"><table class="grid" id="scenarioTable"></table></div>
+      </div>
+      <div class="card">
+        <header><h3>Scenario file</h3></header>
+        <div class="detail actions-row">
+          <button type="button" id="downloadScenario">Download scenario JSON<span class="pro-tag" data-pro-tag hidden>Pro</span></button>
+          <button type="button" id="openScenario">Open scenario JSON<span class="pro-tag" data-pro-tag hidden>Pro</span></button>
+          <input type="file" id="scenarioFile" accept="application/json,.json" hidden>
+          <span class="muted" id="scenarioNote">Scenarios are stored in this browser only.</span>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <p>Assumes fixed rates, fixed minimums, monthly interest and no new charges. This is a planning tool, not financial advice. Your numbers stay in this browser.</p>
-  <p>Copyright (c) 2026 ClayFolks. MIT License.</p>
+<footer class="statusbar">
+  <span id="stDebts"></span>
+  <span id="stBudget"></span>
+  <span id="stBest"></span>
+  <span class="spacer"></span>
+  <span>Estimates assume no new charges. Planning tool, not financial advice.</span>
+  <span>Copyright (c) 2026 ClayFolks.</span>
 </footer>
+
+<dialog id="debtDialog" class="modal">
+  <form method="dialog" id="debtForm" autocomplete="off">
+    <h2 id="debtDialogTitle">Edit debt</h2>
+    <div class="form-grid two-col">
+      <label class="span2">Name<input id="fName" maxlength="48" required></label>
+      <label>Type<select id="fType"></select></label>
+      <label>Due day of month<input id="fDue" type="number" min="1" max="31" placeholder="Optional"></label>
+      <label>Current balance ($)<input id="fBalance" type="number" min="0" step="0.01" required></label>
+      <label>APR (%)<input id="fApr" type="number" min="0" max="99.99" step="0.01" required></label>
+      <label>Minimum payment
+        <select id="fMinMode"><option value="dollar">Fixed amount ($)</option><option value="percent">Percent of balance (%)</option></select>
+      </label>
+      <label id="fMinDollarWrap">Minimum payment ($)<input id="fMin" type="number" min="0" step="0.01"></label>
+      <label id="fMinPctWrap" hidden>Minimum payment (% of balance)<input id="fMinPct" type="number" min="0" max="100" step="0.1"></label>
+      <label id="fFloorWrap" hidden>Minimum floor ($)<input id="fFloor" type="number" min="0" step="0.01"></label>
+    </div>
+    <fieldset>
+      <legend>Promotional rate (optional)</legend>
+      <div class="form-grid three">
+        <label>Promo APR (%)<input id="fPromoApr" type="number" min="0" max="99.99" step="0.01" placeholder="None"></label>
+        <label>Promo ends after month #<input id="fPromoMonths" type="number" min="0" max="600" step="1" placeholder="e.g. 12"></label>
+        <label>APR after promo (%)<input id="fRevert" type="number" min="0" max="99.99" step="0.01" placeholder="Current APR"></label>
+      </div>
+    </fieldset>
+    <div class="form-grid two-col">
+      <label>Balance transfer fee already charged (%)<input id="fBtFee" type="number" min="0" max="10" step="0.1" placeholder="0"></label>
+    </div>
+    <p class="hint">A transfer fee entered here is added to the starting balance. Month numbers count from the first payment month.</p>
+    <p class="error" id="debtError" hidden></p>
+    <div class="modal-actions">
+      <button type="button" id="debtCancel">Cancel</button>
+      <button type="submit" class="primary" value="save">Save debt</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="printReport" class="print-report" aria-hidden="true"></div>
+
 <script src="license-core.js"></script>
 <script src="pro-gate.js"></script>
 <script type="module" src="app.js"></script>

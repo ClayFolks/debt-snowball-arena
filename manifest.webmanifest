@@ -1,13 +1,13 @@
 {
-  "name": "Debt Payoff Arena",
-  "short_name": "Debt Arena",
-  "description": "Debt payoff arena: put avalanche and snowball plans head to head across several balances with payoff dates, interest saved and extra-payment curves. Made by Farbod Yekta.",
+  "name": "Debt Payoff Studio",
+  "short_name": "Payoff Studio",
+  "description": "Debt Payoff Arena professional amortization and strategy engine: portfolio manager, avalanche, snowball, custom, consolidation and balance transfer comparison, charts and schedules. Made by Farbod Yekta.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#e9f0f5",
-  "theme_color": "#10263b",
+  "background_color": "#0f141b",
+  "theme_color": "#0f141b",
   "categories": [
     "finance",
     "utilities"
