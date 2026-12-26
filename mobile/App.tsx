@@ -17,14 +17,14 @@ const firstMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
 const start = firstMonth.getFullYear() + "-" + (firstMonth.getMonth() + 1);
 const date = (month: number | null) => { if (month === null) return "Never"; const [y, m] = calendar(start, month); return MONTHS[m - 1] + " " + y; };
 
-function Contestant({ run, title, rule, color, tint }: { run: Run; title: string; rule: string; color: string; tint: string }) {
+function StrategyCard({ run, title, rule, color, tint }: { run: Run; title: string; rule: string; color: string; tint: string }) {
   return (
     <View style={[s.side, { backgroundColor: tint }]}>
       <Text style={[s.sideTitle, { color }]}>{title}</Text>
       <Text style={s.quiet}>{rule}</Text>
       <Text style={[s.date, { color }]}>{run.done ? date(run.months) : "Never"}</Text>
       <Text style={s.body}>Interest <Text style={s.bold}>{run.done ? usd(run.interest) : "no end"}</Text></Text>
-      <Text style={s.body}>First win <Text style={s.bold}>{date(run.firstWin)}</Text></Text>
+      <Text style={s.body}>First debt cleared <Text style={s.bold}>{date(run.firstWin)}</Text></Text>
     </View>
   );
 }
@@ -57,11 +57,11 @@ export default function App() {
         <Pressable accessibilityRole="button" style={s.proButton} onPress={pro.open}><Text style={s.proText}>{pro.unlocked ? "Pro" : "Unlock Pro"}</Text></Pressable>
       </View>
       <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-        <Text style={s.verdict}>{clean.debts.length ? headline(a, b) : "Enter a balance to start the race."}</Text>
+        <Text style={s.verdict}>{clean.debts.length ? headline(a, b) : "Enter a balance to compare payoff strategies."}</Text>
         {clean.debts.length > 0 && (
           <View style={s.sides}>
-            <Contestant run={a} title="Avalanche" rule="Highest APR first" color="#1559b5" tint="#e2edfb" />
-            <Contestant run={b} title="Snowball" rule="Smallest first" color="#c2410c" tint="#fdeadf" />
+            <StrategyCard run={a} title="Avalanche" rule="Highest APR first" color="#1559b5" tint="#e2edfb" />
+            <StrategyCard run={b} title="Snowball" rule="Smallest first" color="#c2410c" tint="#fdeadf" />
           </View>
         )}
 
@@ -82,7 +82,7 @@ export default function App() {
             </View>
           </View>
         ))}
-        <Pressable accessibilityRole="button" style={s.button} onPress={add}><Text style={s.bold}>Add a debt{!pro.unlocked && debts.length >= FREE_DEBTS ? " \u{1F512}" : ""}</Text></Pressable>
+        <Pressable accessibilityRole="button" style={s.button} onPress={add}><Text style={s.bold}>Add a debt{!pro.unlocked && debts.length >= FREE_DEBTS ? " (Pro)" : ""}</Text></Pressable>
         <Text style={s.h2}>Extra each month ($)</Text>
         <TextInput accessibilityLabel="Extra each month" style={s.input} keyboardType="decimal-pad" value={extra} onChangeText={setExtra} />
 

@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PLANS, normalize, compare, simulate, extraCurve } from "../web/core.js";
+import { compareAll, scheduleRows } from "../web/studio.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const web = path.join(root, "web");
@@ -25,6 +26,12 @@ const routes = {
     const plan = body.plan || "avalanche";
     if (!PLANS.some((p) => p.id === plan)) throw fail(400, "plan must be one of: " + PLANS.map((p) => p.id).join(", ") + ".");
     return simulate(clean(body), plan);
+  },
+  "POST /api/studio/compare": (body) => {
+    const r = compareAll(body);
+    if (!r.scenario.debts.length) throw fail(400, "debts must hold at least one item with a balance above zero.");
+    const strip = ({ schedule, ...rest }) => ({ ...rest, schedule: scheduleRows({ schedule }, null) });
+    return { baseline: strip(r.baseline), strategies: r.strategies.map(strip), consolidation: strip(r.consolidation), transfer: r.transfer.available ? strip(r.transfer) : r.transfer };
   },
   "POST /api/curve": (body) => {
     const max = Number(body.maxExtra ?? 1000);

@@ -1,6 +1,6 @@
 # Debt Payoff Arena
 
-Avalanche or snowball? Enter your balances and watch both payoff plans run side by side, with payoff dates, interest and the month each debt disappears.
+Debt Payoff Studio is a professional amortization and strategy engine. Build a portfolio of credit cards, auto loans, student loans, personal loans and mortgages, then compare payoff strategies side by side with payoff dates, interest saved, charts and a full month-by-month schedule.
 
 **Live app:** https://clayfolks.github.io/debt-snowball-arena/
 
@@ -8,41 +8,43 @@ Avalanche or snowball? Enter your balances and watch both payoff plans run side 
 
 | Part | Built with |
 | --- | --- |
-| Web app (PWA) | HTML5, CSS3, JavaScript, no build step |
+| Web app (PWA) | HTML5, CSS3, JavaScript (ES modules), SVG charts, no build step |
 | Mobile app | TypeScript, React Native (Expo) |
 | Payoff engine, CLI and HTTP service | Go |
-| Schedule exporter | Python |
+| Schedule exporter and studio analytics | Python |
 | REST API | Node.js |
 | Example and test data | JSON |
 
 ## What it does
 
-- Compares avalanche (highest APR first) with snowball (smallest balance first) on dates, interest and first debt cleared
-- Draws both plans on one mirrored timeline that you can drag or play
-- Charts how much interest each extra monthly dollar saves
-- Adds three more plans: cash flow, your own order, and minimums only
-- Handles one-time payments such as a refund or bonus
-- Warns when a minimum payment does not cover the interest
-- Lists every payment by month, with CSV export and saved plans as JSON
-- Installs as an app and works offline; your numbers stay in your browser
+- Portfolio manager: add, edit, delete and reorder debts, each with type, balance, APR, minimum payment as a fixed amount or a percent of balance (with a floor), optional promotional APR with an end month and revert APR, balance transfer fee and due day
+- Strategy comparison: Avalanche (highest APR), Snowball (lowest balance), Custom priority order, Consolidation loan and Balance transfer, against a minimum-payments-only baseline
+- For each strategy: payoff month and year, total interest, interest saved and months saved versus minimums, and the monthly payment budget
+- Extra monthly payment plus scheduled one-time payments such as a tax refund or bonus
+- Charts: balance paydown by strategy, cumulative interest paid, and monthly principal versus interest
+- Month-by-month amortization schedule, filterable by strategy and by individual debt or the whole portfolio
+- Saved scenarios in this browser, scenario JSON download and upload, CSV and JSON schedule export, and a printable payoff plan report
+- Dark graphite theme by default, with a light theme, and a responsive layout for phones
 
 ## How the math works
 
-Each month adds interest (balance × APR ÷ 12, rounded to the cent), pays every minimum, then sends the rest to the current target. When a debt is cleared, its minimum rolls to the next one.
+Each month adds interest (balance × APR ÷ 12, rounded to the cent), pays every minimum, then sends the extra payment, any lump sum and the minimums freed by paid-off debts to the current target. Promotional rates apply through their end month and then switch to the revert APR. Percentage minimums are recalculated from the balance each month and never fall below the floor.
 
-It assumes fixed rates, fixed minimums and no new charges. Real card minimums usually shrink with the balance, and most cards charge interest daily, so your statement will differ a little. **This is a planning tool, not financial advice.**
+The consolidation loan adds an origination fee to the combined balance and repays it with a fixed amortized payment over the chosen term. The balance transfer moves credit card balances to a promotional card, adds the transfer fee, and keeps the other loans as they are.
 
-The engine is written three times, in JavaScript, Go and Python. All three work in whole cents and must give identical results on the 20 households in `tests/vectors.json`.
+The studio engine is written three times, in JavaScript (`web/studio.js`), Go (`go/studio`) and Python (`python/studio.py`). All three must give identical results on the scenarios in `tests/studio-vectors.json`. The original comparison engine in `web/core.js`, `go/engine` and `python/payoff.py` is unchanged and still covered by `tests/vectors.json`.
+
+Estimates assume no new charges. **This is a planning tool, not financial advice.**
 
 ## Run it
 
 ```bash
-npm start            # web app and REST API on http://localhost:3000
+npm start              # web app and REST API on http://localhost:3000
 npm test
 npm run test:go
 npm run test:python
-npm run sync         # after editing data/ or web/core.js
-npm run vectors      # after changing the math
+python3 python/studio.py --check
+npm run sync           # after editing data/ or web/core.js
 ```
 
 No packages to install for the web app or REST API (Node 20 or newer).
@@ -59,10 +61,7 @@ Send dollars and percent. Results are in cents.
 | POST | `/api/compare` | `{ "debts": [...], "extra": 200 }` |
 | POST | `/api/schedule` | the same, plus `"plan": "snowball"` |
 | POST | `/api/curve` | the same, plus `"maxExtra": 1000, "steps": 20` |
-
-```bash
-curl -X POST localhost:3000/api/compare -H 'Content-Type: application/json' -d @tests/sample.json
-```
+| POST | `/api/studio/compare` | `{ "debts": [...], "extra": 300, "lumps": [...], "consolidation": {...}, "transfer": {...} }` |
 
 ### Go
 
@@ -70,6 +69,7 @@ curl -X POST localhost:3000/api/compare -H 'Content-Type: application/json' -d @
 cd go
 go run . ../tests/sample.json     # comparison table in the terminal
 go run . -serve :8080             # POST /compare
+go test ./...                     # includes the studio engine checks
 ```
 
 ### Python
@@ -78,6 +78,7 @@ Standard library only.
 
 ```bash
 python3 python/payoff.py tests/sample.json --plan snowball --start 2027-01 > plan.csv
+python3 python/studio.py scenario.json
 ```
 
 ### Mobile app (Expo)
@@ -91,10 +92,10 @@ npm start
 ## Layout
 
 ```
-web/      installable web app and the JavaScript engine
+web/      installable web app, the studio engine and the original comparison engine
 data/     example debts as JSON
-go/       Go engine, CLI and HTTP service
-python/   Python schedule exporter
+go/       Go engines, CLI and HTTP service
+python/   Python schedule exporter and studio analytics
 api/      Node.js REST API
 mobile/   TypeScript and React Native app
 tests/    engine and API tests, shared test vectors
@@ -102,7 +103,7 @@ tests/    engine and API tests, shared test vectors
 
 ## Free vs. Pro
 
-The free preview covers about 25% of the features: up to three debts, avalanche against snowball, and the timeline. Pro unlocks more debts, the extra-payment curve, all five plans, one-time payments, the full schedule, CSV export and saved plans.
+The free preview covers a portfolio of up to three debts with the overview, strategy comparison and charts. Pro unlocks larger portfolios, one-time payments, saved scenarios, CSV and JSON export, and the printable payoff plan report.
 
 - [$29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94): unlocks Pro here and in the other ClayFolks Pro apps
 

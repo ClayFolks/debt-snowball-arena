@@ -1,0 +1,501 @@
+[
+  {
+    "name": "household with promo card",
+    "input": {
+      "start": "2027-01",
+      "extra": 300,
+      "lumps": [
+        {
+          "month": 4,
+          "amount": 1500
+        }
+      ],
+      "consolidation": {
+        "apr": 11.5,
+        "term": 48,
+        "fee": 1
+      },
+      "transfer": {
+        "promoApr": 0,
+        "promoMonths": 18,
+        "revertApr": 22.99,
+        "fee": 3
+      },
+      "debts": [
+        {
+          "name": "Rewards credit card",
+          "type": "credit_card",
+          "balance": 6800,
+          "apr": 26.49,
+          "min": 205
+        },
+        {
+          "name": "Store card",
+          "type": "credit_card",
+          "balance": 2400,
+          "apr": 28.99,
+          "minMode": "percent",
+          "minPct": 3,
+          "minFloor": 30,
+          "promoApr": 0,
+          "promoMonths": 10,
+          "revertApr": 28.99
+        },
+        {
+          "name": "Auto loan",
+          "type": "auto",
+          "balance": 12400,
+          "apr": 7.25,
+          "min": 345
+        },
+        {
+          "name": "Student loan",
+          "type": "student",
+          "balance": 14200,
+          "apr": 5.5,
+          "min": 155
+        }
+      ]
+    },
+    "expected": {
+      "minimum": {
+        "done": true,
+        "months": 165,
+        "interest": 1533347,
+        "paid": 5113347,
+        "interestSaved": 0,
+        "monthsSaved": 0
+      },
+      "avalanche": {
+        "done": true,
+        "months": 36,
+        "interest": 413665,
+        "paid": 3993665,
+        "interestSaved": 1119682,
+        "monthsSaved": 129
+      },
+      "snowball": {
+        "done": true,
+        "months": 37,
+        "interest": 453154,
+        "paid": 4033154,
+        "interestSaved": 1080193,
+        "monthsSaved": 128
+      },
+      "custom": {
+        "done": true,
+        "months": 36,
+        "interest": 414137,
+        "paid": 3994137,
+        "interestSaved": 1119210,
+        "monthsSaved": 129
+      },
+      "consolidation": {
+        "done": true,
+        "months": 48,
+        "interest": 947959,
+        "paid": 4527959,
+        "interestSaved": 585388,
+        "monthsSaved": 117
+      },
+      "transfer": {
+        "done": true,
+        "months": 39,
+        "interest": 316263,
+        "paid": 3923863,
+        "interestSaved": 1217084,
+        "monthsSaved": 126
+      }
+    }
+  },
+  {
+    "name": "loans only, no cards",
+    "input": {
+      "extra": 150,
+      "debts": [
+        {
+          "name": "Mortgage",
+          "type": "mortgage",
+          "balance": 180000,
+          "apr": 6.1,
+          "min": 1250
+        },
+        {
+          "name": "Personal loan",
+          "type": "personal",
+          "balance": 5200,
+          "apr": 13.4,
+          "min": 160
+        }
+      ]
+    },
+    "expected": {
+      "minimum": {
+        "done": true,
+        "months": 260,
+        "interest": 14591472,
+        "paid": 33111472,
+        "interestSaved": 0,
+        "monthsSaved": 0
+      },
+      "avalanche": {
+        "done": true,
+        "months": 183,
+        "interest": 10018694,
+        "paid": 28538694,
+        "interestSaved": 4572778,
+        "monthsSaved": 77
+      },
+      "snowball": {
+        "done": true,
+        "months": 183,
+        "interest": 10018694,
+        "paid": 28538694,
+        "interestSaved": 4572778,
+        "monthsSaved": 77
+      },
+      "custom": {
+        "done": true,
+        "months": 184,
+        "interest": 10106549,
+        "paid": 28626549,
+        "interestSaved": 4484923,
+        "monthsSaved": 76
+      },
+      "consolidation": {
+        "done": true,
+        "months": 48,
+        "interest": 4672079,
+        "paid": 23192079,
+        "interestSaved": 9919393,
+        "monthsSaved": 212
+      },
+      "transfer": {
+        "done": false,
+        "months": 0,
+        "interest": 0,
+        "paid": 0,
+        "interestSaved": null,
+        "monthsSaved": null
+      }
+    }
+  },
+  {
+    "name": "underwater minimum",
+    "input": {
+      "extra": 0,
+      "debts": [
+        {
+          "name": "Card",
+          "type": "credit_card",
+          "balance": 3000,
+          "apr": 29.99,
+          "minMode": "percent",
+          "minPct": 1,
+          "minFloor": 10
+        }
+      ]
+    },
+    "expected": {
+      "minimum": {
+        "done": false,
+        "months": 600,
+        "interest": 3308437714,
+        "paid": 1356900741,
+        "interestSaved": null,
+        "monthsSaved": null
+      },
+      "avalanche": {
+        "done": false,
+        "months": 600,
+        "interest": 3308437714,
+        "paid": 1356900741,
+        "interestSaved": null,
+        "monthsSaved": null
+      },
+      "snowball": {
+        "done": false,
+        "months": 600,
+        "interest": 3308437714,
+        "paid": 1356900741,
+        "interestSaved": null,
+        "monthsSaved": null
+      },
+      "custom": {
+        "done": false,
+        "months": 600,
+        "interest": 3308437714,
+        "paid": 1356900741,
+        "interestSaved": null,
+        "monthsSaved": null
+      },
+      "consolidation": {
+        "done": true,
+        "months": 48,
+        "interest": 75675,
+        "paid": 375675,
+        "interestSaved": null,
+        "monthsSaved": null
+      },
+      "transfer": {
+        "done": true,
+        "months": 69,
+        "interest": 111453,
+        "paid": 420453,
+        "interestSaved": null,
+        "monthsSaved": null
+      }
+    }
+  },
+  {
+    "name": "Three debts",
+    "input": {
+      "extra": 200,
+      "debts": [
+        {
+          "name": "Medical bill",
+          "balance": 900,
+          "apr": 0,
+          "min": 45,
+          "type": "personal"
+        },
+        {
+          "name": "Store card",
+          "balance": 2400,
+          "apr": 18.99,
+          "min": 70,
+          "type": "credit_card"
+        },
+        {
+          "name": "Rewards card",
+          "balance": 6800,
+          "apr": 26.49,
+          "min": 205,
+          "type": "credit_card"
+        }
+      ]
+    },
+    "expected": {
+      "minimum": {
+        "done": true,
+        "months": 61,
+        "interest": 665881,
+        "paid": 1675881,
+        "interestSaved": 0,
+        "monthsSaved": 0
+      },
+      "avalanche": {
+        "done": true,
+        "months": 25,
+        "interest": 252463,
+        "paid": 1262463,
+        "interestSaved": 413418,
+        "monthsSaved": 36
+      },
+      "snowball": {
+        "done": true,
+        "months": 26,
+        "interest": 297011,
+        "paid": 1307011,
+        "interestSaved": 368870,
+        "monthsSaved": 35
+      },
+      "custom": {
+        "done": true,
+        "months": 26,
+        "interest": 297011,
+        "paid": 1307011,
+        "interestSaved": 368870,
+        "monthsSaved": 35
+      },
+      "consolidation": {
+        "done": true,
+        "months": 48,
+        "interest": 254794,
+        "paid": 1264794,
+        "interestSaved": 411087,
+        "monthsSaved": 13
+      },
+      "transfer": {
+        "done": true,
+        "months": 25,
+        "interest": 18241,
+        "paid": 1055841,
+        "interestSaved": 647640,
+        "monthsSaved": 36
+      }
+    }
+  },
+  {
+    "name": "Card pile-up",
+    "input": {
+      "extra": 350,
+      "debts": [
+        {
+          "name": "Gas card",
+          "balance": 640,
+          "apr": 21.9,
+          "min": 35,
+          "type": "credit_card"
+        },
+        {
+          "name": "Store card",
+          "balance": 1850,
+          "apr": 29.99,
+          "min": 62,
+          "type": "credit_card"
+        },
+        {
+          "name": "Travel card",
+          "balance": 7300,
+          "apr": 24.24,
+          "min": 225,
+          "type": "credit_card"
+        },
+        {
+          "name": "Old bank card",
+          "balance": 4100,
+          "apr": 17.49,
+          "min": 120,
+          "type": "credit_card"
+        }
+      ]
+    },
+    "expected": {
+      "minimum": {
+        "done": true,
+        "months": 56,
+        "interest": 803635,
+        "paid": 2192635,
+        "interestSaved": 0,
+        "monthsSaved": 0
+      },
+      "avalanche": {
+        "done": true,
+        "months": 22,
+        "interest": 295084,
+        "paid": 1684084,
+        "interestSaved": 508551,
+        "monthsSaved": 34
+      },
+      "snowball": {
+        "done": true,
+        "months": 22,
+        "interest": 318163,
+        "paid": 1707163,
+        "interestSaved": 485472,
+        "monthsSaved": 34
+      },
+      "custom": {
+        "done": true,
+        "months": 22,
+        "interest": 298470,
+        "paid": 1687470,
+        "interestSaved": 505165,
+        "monthsSaved": 34
+      },
+      "consolidation": {
+        "done": true,
+        "months": 48,
+        "interest": 350400,
+        "paid": 1739400,
+        "interestSaved": 453235,
+        "monthsSaved": 8
+      },
+      "transfer": {
+        "done": true,
+        "months": 23,
+        "interest": 16006,
+        "paid": 1446676,
+        "interestSaved": 787629,
+        "monthsSaved": 33
+      }
+    }
+  },
+  {
+    "name": "Loans and cards",
+    "input": {
+      "extra": 500,
+      "debts": [
+        {
+          "name": "Laptop plan",
+          "balance": 780,
+          "apr": 9.99,
+          "min": 65,
+          "type": "personal"
+        },
+        {
+          "name": "Credit card",
+          "balance": 5600,
+          "apr": 23.99,
+          "min": 170,
+          "type": "credit_card"
+        },
+        {
+          "name": "Student loan",
+          "balance": 14200,
+          "apr": 5.5,
+          "min": 155,
+          "type": "personal"
+        },
+        {
+          "name": "Car loan",
+          "balance": 16900,
+          "apr": 7.25,
+          "min": 345,
+          "type": "personal"
+        }
+      ]
+    },
+    "expected": {
+      "minimum": {
+        "done": true,
+        "months": 120,
+        "interest": 1113063,
+        "paid": 4861063,
+        "interestSaved": 0,
+        "monthsSaved": 0
+      },
+      "avalanche": {
+        "done": true,
+        "months": 34,
+        "interest": 394006,
+        "paid": 4142006,
+        "interestSaved": 719057,
+        "monthsSaved": 86
+      },
+      "snowball": {
+        "done": true,
+        "months": 34,
+        "interest": 420634,
+        "paid": 4168634,
+        "interestSaved": 692429,
+        "monthsSaved": 86
+      },
+      "custom": {
+        "done": true,
+        "months": 34,
+        "interest": 420634,
+        "paid": 4168634,
+        "interestSaved": 692429,
+        "monthsSaved": 86
+      },
+      "consolidation": {
+        "done": true,
+        "months": 48,
+        "interest": 945509,
+        "paid": 4693509,
+        "interestSaved": 167554,
+        "monthsSaved": 72
+      },
+      "transfer": {
+        "done": true,
+        "months": 35,
+        "interest": 325482,
+        "paid": 4090282,
+        "interestSaved": 787581,
+        "monthsSaved": 85
+      }
+    }
+  }
+]

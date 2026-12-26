@@ -3,7 +3,7 @@
     "name": "Debt Payoff Arena",
     "slug": "debt-snowball-arena",
     "version": "1.0.0",
-    "description": "Debt payoff arena: put avalanche and snowball plans head to head across several balances with payoff dates, interest saved and extra-payment curves. Made by Farbod Yekta.",
+    "description": "Debt Payoff Arena professional amortization and strategy engine: compare avalanche, snowball, custom, consolidation and balance transfer plans. Made by Farbod Yekta.",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
