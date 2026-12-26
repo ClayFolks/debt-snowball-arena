@@ -1,0 +1,37 @@
+{
+  "note": "Made-up examples, not real people or offers.",
+  "examples": [
+    {
+      "id": "mixed",
+      "label": "Three debts",
+      "extra": 200,
+      "debts": [
+        { "name": "Medical bill", "balance": 900, "apr": 0, "min": 45 },
+        { "name": "Store card", "balance": 2400, "apr": 18.99, "min": 70 },
+        { "name": "Rewards card", "balance": 6800, "apr": 26.49, "min": 205 }
+      ]
+    },
+    {
+      "id": "cards",
+      "label": "Card pile-up",
+      "extra": 350,
+      "debts": [
+        { "name": "Gas card", "balance": 640, "apr": 21.9, "min": 35 },
+        { "name": "Store card", "balance": 1850, "apr": 29.99, "min": 62 },
+        { "name": "Travel card", "balance": 7300, "apr": 24.24, "min": 225 },
+        { "name": "Old bank card", "balance": 4100, "apr": 17.49, "min": 120 }
+      ]
+    },
+    {
+      "id": "household",
+      "label": "Loans and cards",
+      "extra": 500,
+      "debts": [
+        { "name": "Laptop plan", "balance": 780, "apr": 9.99, "min": 65 },
+        { "name": "Credit card", "balance": 5600, "apr": 23.99, "min": 170 },
+        { "name": "Student loan", "balance": 14200, "apr": 5.5, "min": 155 },
+        { "name": "Car loan", "balance": 16900, "apr": 7.25, "min": 345 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Debt Payoff Arena: avalanche vs. snowball</title>
+<meta name="description" content="Put the avalanche and snowball payoff plans head to head on your own balances: payoff dates, interest and extra payments.">
+<meta name="theme-color" content="#10263b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Debt Payoff Arena</h1>
+  <label class="pick">Example <select id="example"></select></label>
+  <span id="pro-slot"></span>
+</header>
+
+<main>
+  <form id="form" class="panel inputs" autocomplete="off">
+    <h2>Your debts</h2>
+    <ul id="debts" class="debts"></ul>
+    <button type="button" id="add">Add a debt</button>
+    <div class="field">
+      <label for="extra">Extra each month, on top of the minimums</label>
+      <div class="extra"><input type="range" id="extraRange" min="0" max="1000" step="10" aria-label="Extra each month"><span class="money"><input id="extra" type="number" inputmode="decimal" min="0" step="10"></span></div>
+    </div>
+    <div class="field"><label for="start">First payment</label><input id="start" type="month" required></div>
+    <p id="budget" class="quiet"></p>
+  </form>
+
+  <section class="panel results" aria-labelledby="verdict">
+    <h2 id="verdict" role="status"></h2>
+    <p id="trade"></p>
+    <p id="warn" class="warn" hidden></p>
+    <div class="sides">
+      <article class="side a"><h3>Avalanche</h3><p class="rule">Highest APR first</p><p class="date" id="aDate"></p><dl id="aStats"></dl></article>
+      <article class="side s"><h3>Snowball</h3><p class="rule">Smallest balance first</p><p class="date" id="sDate"></p><dl id="sStats"></dl></article>
+    </div>
+    <div id="race" class="race"></div>
+    <div class="scrub">
+      <button type="button" id="play">Play</button>
+      <input type="range" id="month" min="0" value="0" aria-label="Month">
+    </div>
+    <p id="readout" class="readout"></p>
+  </section>
+
+  <section class="panel" id="curvePanel" aria-labelledby="curveHead">
+    <h2 id="curveHead">What extra money buys</h2>
+    <p id="curveText"></p>
+    <div id="curve" class="curve"></div>
+  </section>
+
+  <section class="panel" id="plansPanel" aria-labelledby="plansHead">
+    <h2 id="plansHead">Every plan side by side</h2>
+    <div class="scroll"><table id="plans"></table></div>
+    <p class="quiet">Your order follows the debt list. Move debts up or down to change it.</p>
+  </section>
+
+  <section class="panel" id="lumpPanel" aria-labelledby="lumpHead">
+    <h2 id="lumpHead">One-time payments</h2>
+    <p>Add a tax refund, a bonus or a sale. It goes to the current target in both plans.</p>
+    <ul id="lumps" class="lumps"></ul>
+    <button type="button" id="addLump">Add a payment</button>
+  </section>
+
+  <section class="panel" id="schedulePanel" aria-labelledby="schedHead">
+    <div class="head"><h2 id="schedHead">Month by month</h2><label class="pick">Plan <select id="schedPlan"></select></label></div>
+    <div class="scroll tall" tabindex="0" aria-label="Payment schedule"><table id="schedule"></table></div>
+    <div class="actions">
+      <button type="button" id="csv">Export CSV</button>
+      <button type="button" id="json">Save plan as JSON</button>
+      <button type="button" id="importBtn">Open a saved plan</button>
+      <input id="import" type="file" accept="application/json,.json" hidden>
+      <span id="note" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Assumes fixed rates, fixed minimums, monthly interest and no new charges. This is a planning tool, not financial advice. Your numbers stay in this browser.</p>
+  <p>Copyright (c) 2026 ClayFolks. MIT License.</p>
+</footer>
+<script src="license-core.js"></script>
+<script src="pro-gate.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

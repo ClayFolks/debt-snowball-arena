@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Debt Payoff Arena",
+    "slug": "debt-snowball-arena",
+    "version": "1.0.0",
+    "description": "Debt payoff arena: put avalanche and snowball plans head to head across several balances with payoff dates, interest saved and extra-payment curves. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#e9f0f5"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.debtsnowballarena"
+    },
+    "android": {
+      "package": "com.clayfolks.debtsnowballarena",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#10263b"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}

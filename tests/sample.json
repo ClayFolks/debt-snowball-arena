@@ -1,0 +1,8 @@
+{
+  "extra": 200,
+  "debts": [
+    { "name": "Medical bill", "balance": 900, "apr": 0, "min": 45 },
+    { "name": "Store card", "balance": 2400, "apr": 18.99, "min": 70 },
+    { "name": "Rewards card", "balance": 6800, "apr": 26.49, "min": 205 }
+  ]
+}
