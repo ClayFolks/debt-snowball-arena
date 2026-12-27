@@ -105,6 +105,9 @@ tests/    engine and API tests, shared test vectors
 
 The free preview covers a portfolio of up to three debts with the overview, strategy comparison and charts. Pro unlocks larger portfolios, one-time payments, saved scenarios, CSV and JSON export, and the printable payoff plan report.
 
+- [Debt Payoff Arena Pro Unlock, $4.99 on Payhip](https://payhip.com/b/pP5FV)
+- [Debt Payoff Arena Pro Unlock, $4.99 on Ko-fi](https://ko-fi.com/s/45c58255f7)
+- [ClayFolks Bundle 3 — 9 Pro Apps & Kits, $24.99 on Payhip](https://payhip.com/b/kYZSI) or [$24.99 on Ko-fi](https://ko-fi.com/s/345e9e7b12): includes Debt Payoff Arena Pro
 - [$29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94): unlocks Pro here and in the other ClayFolks Pro apps
 
 To activate, click **Unlock Pro** in the app and paste your license key. The key is checked on your device.
